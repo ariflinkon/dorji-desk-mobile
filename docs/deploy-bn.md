@@ -27,7 +27,7 @@ php artisan dorji:check
 নতুন cron job নয়। geckox.net-এর একমাত্র master cron-এর `geckox-cron/apps.conf` ফাইলে একটি লাইন:
 
 ```
-dorji|/opt/alt/php83/usr/bin/php|/home/<user>/domains/geckox.net/dorji-app|120|artisan schedule:run
+dorji | /opt/alt/php83/usr/bin/php | /home/<user>/domains/geckox.net/dorji-app | |
 ```
 
 তারপর `run.sh check`। এতেই চলে: সকাল ৮টার খবর, অটো মেসেজ (চালু থাকলে), রেফারেলের কুপন, পুরনো জিনিস মোছা ও ভোর ৩:২৫-এর ব্যাকআপ।
