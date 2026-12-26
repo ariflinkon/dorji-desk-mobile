@@ -29,4 +29,4 @@ cd android && KEYSTORE_FILE=… KEYSTORE_PASSWORD=… KEY_ALIAS=… KEY_PASSWORD
 
 ## সবার কাছে দেওয়া
 
-Hub-এর Admin, Catalog, Software, Dorji & Tailors, **Releases**-এ APK দিন। প্রোডাক্টের পাতায় ডাউনলোড বাটন আসে: `https://geckox.net/downloads/geckox-dorji/android`।
+Hub-এর Admin, Catalog, Software, Dorji & Tailors, **Releases**-এ APK দিন। ডাউনলোডের ঠিকানা সব সময় একই: `https://geckox.net/downloads/geckox-dorji/android`।
