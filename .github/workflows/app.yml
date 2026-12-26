@@ -1,0 +1,54 @@
+name: phone app
+# The Android app for trying out, for every change in ui/. With the key of the owner in the secrets also the signed APK and the file for the store.
+on:
+  push:
+    paths: ['ui/**', '.github/workflows/app.yml']
+  workflow_dispatch:
+    inputs:
+      server: { description: 'Address of the server, such as https://example.com/dorji. Empty: the one in ui/.env.app', required: false }
+permissions:
+  contents: read
+concurrency: { group: 'app-${{ github.ref }}', cancel-in-progress: true }
+env:
+  VITE_BASE: ${{ inputs.server }}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: ui } }
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: ui/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      # Until the server is there the app keeps the name, colours and icon it came with.
+      - name: Name, colours and icon as the super admin saved them
+        run: node brand.mjs "${VITE_BASE:-$(sed -n 's/^VITE_BASE=//p' .env.app)}" || echo "::warning::The brand did not come from the server. The usual one is used."
+      - run: '[ -n "$VITE_BASE" ] || unset VITE_BASE; npm run app -- android'
+      - run: ./gradlew --no-daemon assembleDebug
+        working-directory: ui/android
+      - uses: actions/upload-artifact@v4
+        with: { name: dorji-test-apk, path: ui/android/app/build/outputs/apk/debug/app-debug.apk, if-no-files-found: error }
+      # Once the key is in the secrets of this repository. See docs/app-bn.md.
+      - if: env.KEYSTORE != ''
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/store.jks"
+          KEYSTORE_FILE="$RUNNER_TEMP/store.jks" ./gradlew --no-daemon bundleRelease assembleRelease
+        working-directory: ui/android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - if: env.KEYSTORE != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: dorji-store
+          path: |
+            ui/android/app/build/outputs/bundle/release/*.aab
+            ui/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

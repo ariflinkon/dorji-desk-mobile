@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "length": ["লম্বা", "Length", 6, 65], "shoulder": ["কাঁধ (পুট)", "Shoulder", 6, 26], "chest": ["বুক", "Chest", 16, 64], "waist": ["কোমর", "Waist", 14, 60], "belly": ["পেট", "Belly", 16, 66], "hip": ["হিপ", "Hip", 16, 66],
+    "sleeve": ["হাতা", "Sleeve", 2, 32], "cuff": ["কাফ / মুহুরি", "Cuff", 4, 22], "arm": ["বাহু", "Upper arm", 5, 26], "armhole": ["আর্মহোল", "Armhole", 7, 32], "neck": ["গলা", "Neck", 8, 24], "neck_front": ["সামনের গলা", "Front neck", 2, 14], "neck_back": ["পেছনের গলা", "Back neck", 1, 16],
+    "hem": ["ঘের", "Hem", 14, 260], "slit": ["চাক / ফাড়া", "Slit", 3, 40], "thigh": ["থাই / রান", "Thigh", 10, 42], "knee": ["হাঁটু", "Knee", 8, 34], "bottom": ["মুহুরি", "Bottom", 6, 36], "rise": ["হাই", "Rise", 5, 36], "inseam": ["ভেতরের লম্বা", "Inseam", 6, 38],
+    "p_length": ["পায়জামার লম্বা", "Trouser length", 8, 48], "p_waist": ["পায়জামার কোমর", "Trouser waist", 14, 60], "p_bottom": ["পায়জামার মুহুরি", "Trouser bottom", 5, 36], "point": ["পয়েন্ট", "Bust point", 5, 16], "under": ["আন্ডার বাস্ট", "Under bust", 16, 56], "yoke": ["বডির লম্বা", "Bodice length", 5, 24]
+  },
+  "styles": {
+    "collar": ["কলার", "Collar", ["শার্ট কলার", "ব্যান কলার", "শেরওয়ানি কলার", "বাটন ডাউন", "কলার ছাড়া"]],
+    "cuff": ["কাফ", "Cuff", ["এক বোতাম", "দুই বোতাম", "ফ্রেঞ্চ কাফ", "গোল মুহুরি"]],
+    "pocket": ["পকেট", "Pocket", ["বুকে একটি", "বুকে দুটি", "দুই পাশে", "ব্যাক পকেট", "পকেট ছাড়া"]],
+    "neck": ["গলা", "Neck", ["গোল", "ভি", "চারকোনা", "বোট", "হাই নেক", "পান গলা"]],
+    "sleeve": ["হাতা", "Sleeve", ["ফুল", "থ্রি কোয়ার্টার", "হাফ", "ঘটি হাতা", "বেল হাতা", "হাতা ছাড়া"]],
+    "flare": ["ঘের", "Flare", ["সোজা", "এ-কাট", "আনারকলি", "আমব্রেলা"]],
+    "lining": ["লাইনিং", "Lining", ["লাইনিং ছাড়া", "পুরো লাইনিং", "অর্ধেক লাইনিং"]],
+    "fit": ["ফিটিং", "Fit", ["ঢিলা", "রেগুলার", "স্লিম"]],
+    "pleat": ["কুঁচি", "Pleats", ["কুঁচি ছাড়া", "এক কুঁচি", "দুই কুঁচি"]]
+  },
+  "garments": [
+    { "code": "shirt", "name": "শার্ট", "en": "Shirt", "group": "gents", "shape": "shirt", "fields": ["length", "shoulder", "chest", "waist", "sleeve", "cuff", "neck", "armhole"], "styles": ["collar", "cuff", "pocket", "sleeve", "fit"], "price": 450, "wages": { "cut": 40, "sew": 160, "iron": 20 }, "weight": 1, "cloth": 2.5 },
+    { "code": "pant", "name": "প্যান্ট", "en": "Trousers", "group": "gents", "shape": "pant", "fields": ["length", "waist", "hip", "thigh", "knee", "bottom", "rise", "inseam"], "styles": ["pleat", "pocket", "fit"], "price": 550, "wages": { "cut": 40, "sew": 190, "iron": 20 }, "weight": 1.2, "cloth": 1.5 },
+    { "code": "panjabi", "name": "পাঞ্জাবি", "en": "Panjabi", "group": "gents", "shape": "panjabi", "fields": ["length", "shoulder", "chest", "belly", "sleeve", "cuff", "neck", "hem", "slit"], "styles": ["collar", "cuff", "pocket", "fit"], "price": 550, "wages": { "cut": 50, "sew": 200, "hand": 0, "iron": 25 }, "weight": 1.2, "cloth": 3 },
+    { "code": "pajama", "name": "পায়জামা", "en": "Pajama", "group": "gents", "shape": "pant", "fields": ["length", "waist", "hip", "thigh", "bottom", "rise"], "styles": ["pocket", "fit"], "price": 250, "wages": { "cut": 25, "sew": 90, "iron": 10 }, "weight": 0.6, "cloth": 2.25 },
+    { "code": "suit", "name": "স্যুট / ব্লেজার", "en": "Suit / Blazer", "group": "gents", "shape": "suit", "fields": ["length", "shoulder", "chest", "waist", "hip", "sleeve", "cuff", "neck", "armhole", "p_length", "p_waist", "p_bottom"], "styles": ["pocket", "lining", "fit"], "price": 5500, "wages": { "cut": 400, "sew": 2200, "hand": 300, "iron": 150 }, "weight": 4, "cloth": 3.25 },
+    { "code": "koti", "name": "কটি", "en": "Waistcoat", "group": "gents", "shape": "koti", "fields": ["length", "shoulder", "chest", "waist", "neck", "armhole"], "styles": ["collar", "pocket", "lining"], "price": 1200, "wages": { "cut": 100, "sew": 450, "iron": 40 }, "weight": 1.5, "cloth": 1.25 },
+    { "code": "kameez", "name": "সালোয়ার-কামিজ", "en": "Salwar kameez", "group": "ladies", "shape": "kameez", "fields": ["length", "shoulder", "chest", "waist", "hip", "sleeve", "cuff", "neck_front", "neck_back", "armhole", "hem", "slit", "p_length", "p_waist", "p_bottom"], "styles": ["neck", "sleeve", "flare", "lining", "fit"], "price": 550, "wages": { "cut": 50, "sew": 220, "hand": 0, "iron": 20 }, "weight": 1.3, "cloth": 5 },
+    { "code": "threepiece", "name": "থ্রি-পিস", "en": "Three-piece", "group": "ladies", "shape": "kameez", "fields": ["length", "shoulder", "chest", "waist", "hip", "sleeve", "cuff", "neck_front", "neck_back", "armhole", "hem", "slit", "p_length", "p_waist", "p_bottom"], "styles": ["neck", "sleeve", "flare", "lining", "fit"], "price": 650, "wages": { "cut": 60, "sew": 260, "hand": 0, "iron": 25 }, "weight": 1.5, "cloth": 5 },
+    { "code": "blouse", "name": "ব্লাউজ", "en": "Blouse", "group": "ladies", "shape": "blouse", "fields": ["length", "shoulder", "chest", "under", "waist", "sleeve", "cuff", "armhole", "neck_front", "neck_back", "point"], "styles": ["neck", "sleeve", "lining"], "price": 400, "wages": { "cut": 40, "sew": 170, "hand": 0, "iron": 10 }, "weight": 1, "cloth": 1 },
+    { "code": "petticoat", "name": "পেটিকোট", "en": "Petticoat", "group": "ladies", "shape": "skirt", "fields": ["length", "waist", "hip", "hem"], "styles": [], "price": 180, "wages": { "cut": 20, "sew": 70, "iron": 5 }, "weight": 0.5, "cloth": 2.25 },
+    { "code": "borka", "name": "বোরকা", "en": "Borka", "group": "ladies", "shape": "borka", "fields": ["length", "shoulder", "chest", "waist", "hip", "sleeve", "cuff", "neck", "armhole", "hem"], "styles": ["sleeve", "flare", "pocket", "lining"], "price": 900, "wages": { "cut": 80, "sew": 380, "hand": 0, "iron": 30 }, "weight": 1.8, "cloth": 5.5 },
+    { "code": "gown", "name": "গাউন", "en": "Gown", "group": "ladies", "shape": "gown", "fields": ["length", "shoulder", "chest", "waist", "hip", "sleeve", "neck_front", "neck_back", "armhole", "yoke", "hem"], "styles": ["neck", "sleeve", "flare", "lining"], "price": 1500, "wages": { "cut": 120, "sew": 650, "hand": 0, "iron": 50 }, "weight": 2.5, "cloth": 6 },
+    { "code": "lehenga", "name": "লেহেঙ্গা", "en": "Lehenga", "group": "ladies", "shape": "lehenga", "fields": ["length", "waist", "hip", "hem", "chest", "shoulder", "yoke", "sleeve", "neck_front", "neck_back"], "styles": ["neck", "sleeve", "flare", "lining"], "price": 3000, "wages": { "cut": 200, "sew": 1300, "hand": 300, "iron": 80 }, "weight": 3.5, "cloth": 7 },
+    { "code": "school", "name": "স্কুল ড্রেস", "en": "School dress", "group": "uniform", "shape": "shirt", "fields": ["length", "shoulder", "chest", "waist", "sleeve", "cuff", "neck", "p_length", "p_waist", "p_bottom"], "styles": ["collar", "pocket", "sleeve"], "price": 600, "wages": { "cut": 50, "sew": 220, "iron": 20 }, "weight": 1.2, "cloth": 3 },
+    { "code": "uniform", "name": "ইউনিফর্ম", "en": "Uniform", "group": "uniform", "shape": "shirt", "fields": ["length", "shoulder", "chest", "waist", "sleeve", "cuff", "neck", "p_length", "p_waist", "p_bottom"], "styles": ["collar", "pocket", "sleeve", "fit"], "price": 850, "wages": { "cut": 70, "sew": 320, "iron": 30 }, "weight": 1.8, "cloth": 4 },
+    { "code": "kids", "name": "বাচ্চাদের পোশাক", "en": "Children's wear", "group": "kids", "shape": "frock", "fields": ["length", "shoulder", "chest", "waist", "sleeve", "neck", "hem"], "styles": ["neck", "sleeve", "pocket"], "price": 300, "wages": { "cut": 30, "sew": 120, "iron": 10 }, "weight": 0.7, "cloth": 1.75 }
+  ]
+}

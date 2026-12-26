@@ -1,0 +1,39 @@
+import { useState } from 'react'
+import { dayLoads, garmentName, garments, itemsOf, openOrders, risky, stagesOn, STAGE, sumOf } from '../lib/books'
+import { nextStage, seasonOn } from '../lib/calc'
+import { uid } from '../lib/env'
+import { go } from '../lib/route'
+import { change, isHead, list, shop, type Rec, useStore } from '../lib/store'
+import { date, digits, num, taka, t, today, weekday } from '../lib/words'
+import { LoadCalendar } from '../parts/calendar'
+import { Head, OrderTag } from '../parts/order'
+import { Ask, Empty, Many, Num, Switch, Tabs, Text, toast } from '../parts/ui'
+
+/** The weeks before Eid: how much fits in a day, what may be late, and the season's rate. */
+export function Season({ first }: { first?: string }) {
+  useStore()
+  const [tab, setTab] = useState(first ?? 'load'), [day, setDay] = useState(today()), s = shop(), rows = openOrders().filter((o) => o.due === day), load = dayLoads().get(day)
+  return <div className="stack page"><Tabs value={tab} on={setTab} of={[['load', t('কাজের চাপ', 'Load')], ['risk', t(`ঝুঁকিতে ${num(risky().length)}`, `At risk ${risky().length}`)], ...(isHead() ? [['rate', t('সিজনের রেট', 'Season rates')], ['limit', t('দৈনিক সীমা', 'Daily limits')], ['old', t('গত সিজন', 'Last season')]] as [string, string][] : [])]} />
+    {tab === 'load' && <div className="halves-w"><section className="paper"><LoadCalendar value={day} on={setDay} past /></section><section className="stack" style={{ marginTop: 16 }}><Head title={date(day)} /><p>{t(`${num(load?.orders)}টি অর্ডার, কাজের ওজন ${num(load?.weight)} / ${num(s.day_weight || 20)}`, `${load?.orders ?? 0} orders, work ${load?.weight ?? 0} of ${s.day_weight || 20}`)}</p>{rows.map((o) => <OrderTag key={o.id} order={o} on={() => go(`/orders/${o.id}`)} />)}{!rows.length && <p className="soft">{t('এই দিনে কোনো ডেলিভারি নেই।', 'No deliveries on this day.')}</p>}</section></div>}
+    {tab === 'risk' && (risky().length ? <><p className="soft">{t('হাতে যত দিন আছে, বাকি ধাপ তার চেয়ে বেশি। এগুলো আগে ধরুন।', 'More steps are left than days. Take these first.')}</p>{risky().map((o) => <div key={o.id} className="stack tight"><OrderTag order={o} on={() => go(`/orders/${o.id}`)} /><p className="small soft">{itemsOf(o.id).map((i) => { const n = nextStage(i, stagesOn()); return `${i.name}: ${n ? STAGE(n) : ''}${t(' বাকি', ' is next')}` }).join(', ')}</p></div>)}</> : <Empty title={t('কোনো অর্ডার ঝুঁকিতে নেই', 'Nothing is at risk')} text={t('সব কাজ সময়মতো এগোচ্ছে।', 'All work is on time.')} />)}
+    {tab === 'rate' && <Rates />}{tab === 'limit' && <Limits />}{tab === 'old' && <Before />}</div>
+}
+function Rates() {
+  const s = shop(), all = (s.seasons ?? []) as Rec[], [edit, setEdit] = useState<Rec | null>(null), put = (seasons: unknown[]) => change(s, { seasons })
+  return <div className="stack"><p className="soft">{t('চালু করলে নতুন অর্ডারের দাম এই হারে বাড়বে। আগের অর্ডারের দাম বদলাবে না।', 'While on, new orders cost this much more. Old ones keep their price.')}</p><div className="list flush">{all.map((x) => <div className="line" key={x.id}><div className="grow"><Switch on={!!x.on} set={(on) => { put(all.map((y) => ({ ...y, on: y.id === x.id ? on : false }))); toast(on ? t(`${x.name} রেট চালু, ${digits(x.percent)}% বেশি`, `${x.name} rates are on`) : t('স্বাভাবিক রেটে ফিরেছে', 'Back to usual rates')) }}><b>{x.name}</b> <span className="soft num">+{digits(x.percent)}%</span></Switch></div><button className="btn low" onClick={() => setEdit(x)}>{t('বদলান', 'Edit')}</button></div>)}</div><button className="btn" onClick={() => setEdit({ id: uid(), kind: '', name: '', percent: 20, on: false })}>{t('নতুন সিজন', 'New season')}</button>
+    {edit && <Ask title={edit.name || t('নতুন সিজন', 'New season')} close={() => setEdit(null)} foot={<>{all.some((x) => x.id === edit.id) && <button className="btn danger" onClick={() => { put(all.filter((x) => x.id !== edit.id)); setEdit(null) }}>{t('বাদ দিন', 'Remove')}</button>}<button className="btn go" onClick={() => { if (!edit.name.trim()) return; const { kind: _, ...x } = edit; put(all.some((y) => y.id === x.id) ? all.map((y) => (y.id === x.id ? x : y)) : [...all, x]); setEdit(null) }}>{t('সেভ করুন', 'Save')}</button></>}><Text label={t('নাম', 'Name')} value={edit.name} on={(name) => setEdit({ ...edit, name })} max={40} /><Num label={t('কত শতাংশ বেশি', 'Percent more')} value={edit.percent} on={(percent) => setEdit({ ...edit, percent: percent ?? 0 })} /></Ask>}
+    {seasonOn(s) && <div className="paper"><Head title={t('এখনকার দাম', 'Prices now')} />{garments().filter((g) => !g.off).map((g) => <div key={g.id} className="row between"><span>{garmentName(g)}</span><span className="num">{taka(g.price)} <b>{taka(Math.round(g.price * (1 + (seasonOn(s)!.percent ?? 0) / 100)))}</b></span></div>)}</div>}</div>
+}
+function Limits() {
+  const s = shop()
+  return <div className="stack"><div className="two"><Num label={t('দিনে সর্বোচ্চ অর্ডার', 'Orders a day')} value={s.day_orders} on={(v) => v && change(s, { day_orders: v })} /><Num label={t('দিনে সর্বোচ্চ কাজের ওজন', 'Work a day')} value={s.day_weight} on={(v) => v && change(s, { day_weight: v })} /><Num label={t('সাধারণত কত দিনে দেন', 'Usual days')} value={s.ready_days} on={(v) => v && change(s, { ready_days: Math.round(v) })} /></div><Many label={t('সাপ্তাহিক ছুটি', 'Days off')} value={(s.off_days ?? []).map(String)} on={(v) => change(s, { off_days: v.map(Number) })} of={[0, 1, 2, 3, 4, 5, 6].map((d) => [String(d), weekday(d)])} />
+    <section><Head title={t('পোশাকের কাজের ওজন', 'Work of each garment')} /><p className="soft small">{t('একটি শার্ট ১ ধরলে স্যুট ৪। এই হিসাবেই নিরাপদ তারিখ বলা হয়।', 'If a shirt is 1, a suit is 4. Safe days are reckoned from this.')}</p><div className="sizes paper">{garments().filter((g) => !g.off).map((g) => <label key={g.id} style={{ gridTemplateColumns: '1fr 96px' }}><span>{garmentName(g)}</span><Num hide label={garmentName(g)} value={g.weight} on={(weight) => weight != null && change(g, { weight })} /></label>)}</div></section></div>
+}
+/** Seasons beside each other, by year. */
+function Before() {
+  const all = new Map<string, { orders: number; pieces: number; money: number; late: number }>()
+  for (const o of list('order')) { if (!o.season || o.status === 'cancelled') continue; const k = `${o.season}|${String(o.at).slice(0, 4)}`, x = all.get(k) ?? { orders: 0, pieces: 0, money: 0, late: 0 }; x.orders++; x.pieces += itemsOf(o.id).reduce((a, i) => a + (i.qty ?? 1), 0); x.money += sumOf(o).total; if (o.delivered_at && o.due && String(o.delivered_at).slice(0, 10) > o.due) x.late++; all.set(k, x) }
+  const rows = [...all].sort(([a], [b]) => (a < b ? 1 : -1))
+  if (!rows.length) return <Empty title={t('তুলনা করার মতো সিজন এখনো নেই', 'No season to compare yet')} text={t('সিজনের রেট চালু রেখে নেওয়া অর্ডারগুলো এখানে বছর অনুযায়ী জমা হবে।', 'Orders taken while a season is on are gathered here by year.')} />
+  return <div className="paper scroll-x"><table className="t"><thead><tr><th>{t('সিজন', 'Season')}</th><th className="right">{t('অর্ডার', 'Orders')}</th><th className="right">{t('পোশাক', 'Pieces')}</th><th className="right">{t('টাকা', 'Taka')}</th><th className="right">{t('দেরি', 'Late')}</th></tr></thead><tbody>{rows.map(([k, x], n) => { const [name, year] = k.split('|'), old = rows.slice(n + 1).find(([y]) => y.startsWith(`${name}|`))?.[1]; const up = old ? Math.round(((x.money - old.money) / Math.max(1, old.money)) * 100) : null; return <tr key={k}><td>{name} {digits(year)}</td><td className="right num">{num(x.orders)}</td><td className="right num">{num(x.pieces)}</td><td className="right num">{taka(x.money)}{up !== null && <small className={up >= 0 ? 'good' : 'bad'}> {up >= 0 ? '+' : '−'}{digits(Math.abs(up))}%</small>}</td><td className="right num">{num(x.late)}</td></tr> })}</tbody></table></div>
+}

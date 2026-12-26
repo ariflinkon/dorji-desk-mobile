@@ -1,0 +1,342 @@
+{
+  "_base-BhHSiil9.js": {
+    "file": "assets/base-BhHSiil9.js",
+    "name": "base",
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "node_modules/@aparajita/capacitor-secure-storage/dist/esm/index.js"
+    ]
+  },
+  "_base-COKPsjgU.js": {
+    "file": "assets/base-COKPsjgU.js",
+    "name": "base",
+    "imports": [
+      "_esm-Crw4UAv2.js",
+      "node_modules/@capacitor/core/dist/index.js",
+      "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/index.js"
+    ]
+  },
+  "_esm-Crw4UAv2.js": {
+    "file": "assets/esm-Crw4UAv2.js",
+    "name": "esm",
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor/app/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/index.js": {
+    "file": "assets/esm-CjuOgy9-.js",
+    "name": "esm",
+    "src": "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/web.js",
+      "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/native.js"
+    ]
+  },
+  "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/native.js": {
+    "file": "assets/native-JeVIOgs9.js",
+    "name": "native",
+    "src": "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/native.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_base-COKPsjgU.js",
+      "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/index.js"
+    ]
+  },
+  "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/web.js": {
+    "file": "assets/web-DBDoz18z.js",
+    "name": "web",
+    "src": "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_base-COKPsjgU.js",
+      "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/index.js"
+    ]
+  },
+  "node_modules/@aparajita/capacitor-secure-storage/dist/esm/index.js": {
+    "file": "assets/esm-bbLsBZmo.js",
+    "name": "esm",
+    "src": "node_modules/@aparajita/capacitor-secure-storage/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@aparajita/capacitor-secure-storage/dist/esm/web.js",
+      "node_modules/@aparajita/capacitor-secure-storage/dist/esm/native.js"
+    ]
+  },
+  "node_modules/@aparajita/capacitor-secure-storage/dist/esm/native.js": {
+    "file": "assets/native-BrZ0xpFZ.js",
+    "name": "native",
+    "src": "node_modules/@aparajita/capacitor-secure-storage/dist/esm/native.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_base-BhHSiil9.js"
+    ]
+  },
+  "node_modules/@aparajita/capacitor-secure-storage/dist/esm/web.js": {
+    "file": "assets/web-P8KYe_Y6.js",
+    "name": "web",
+    "src": "node_modules/@aparajita/capacitor-secure-storage/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_base-BhHSiil9.js"
+    ]
+  },
+  "node_modules/@capacitor-community/speech-recognition/dist/esm/index.js": {
+    "file": "assets/esm-BIv4ofeJ.js",
+    "name": "esm",
+    "src": "node_modules/@capacitor-community/speech-recognition/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor-community/speech-recognition/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@capacitor-community/speech-recognition/dist/esm/web.js": {
+    "file": "assets/web-Bj18t5J0.js",
+    "name": "web",
+    "src": "node_modules/@capacitor-community/speech-recognition/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js"
+    ]
+  },
+  "node_modules/@capacitor/app/dist/esm/web.js": {
+    "file": "assets/web-wvJWQDm7.js",
+    "name": "web",
+    "src": "node_modules/@capacitor/app/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js"
+    ]
+  },
+  "node_modules/@capacitor/browser/dist/esm/index.js": {
+    "file": "assets/esm-VhbkNHRL.js",
+    "name": "esm",
+    "src": "node_modules/@capacitor/browser/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor/browser/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@capacitor/browser/dist/esm/web.js": {
+    "file": "assets/web-B64nyuMB.js",
+    "name": "web",
+    "src": "node_modules/@capacitor/browser/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js"
+    ]
+  },
+  "node_modules/@capacitor/core/dist/index.js": {
+    "file": "assets/dist-CTCp6ge8.js",
+    "name": "dist",
+    "src": "node_modules/@capacitor/core/dist/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/@capacitor/filesystem/dist/esm/index.js": {
+    "file": "assets/esm-CTOYD_g3.js",
+    "name": "esm",
+    "src": "node_modules/@capacitor/filesystem/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor/filesystem/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@capacitor/filesystem/dist/esm/web.js": {
+    "file": "assets/web-BYMuHqZa.js",
+    "name": "web",
+    "src": "node_modules/@capacitor/filesystem/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "node_modules/@capacitor/filesystem/dist/esm/index.js"
+    ]
+  },
+  "node_modules/@capacitor/local-notifications/dist/esm/index.js": {
+    "file": "assets/esm-rooLZUz2.js",
+    "name": "esm",
+    "src": "node_modules/@capacitor/local-notifications/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor/local-notifications/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@capacitor/local-notifications/dist/esm/web.js": {
+    "file": "assets/web-DuIJj7TH.js",
+    "name": "web",
+    "src": "node_modules/@capacitor/local-notifications/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js"
+    ]
+  },
+  "node_modules/@capacitor/share/dist/esm/index.js": {
+    "file": "assets/esm-C6VhhhOn.js",
+    "name": "esm",
+    "src": "node_modules/@capacitor/share/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor/share/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@capacitor/share/dist/esm/web.js": {
+    "file": "assets/web-QFmoBhmb.js",
+    "name": "web",
+    "src": "node_modules/@capacitor/share/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js"
+    ]
+  },
+  "node_modules/@capacitor/splash-screen/dist/esm/index.js": {
+    "file": "assets/esm-ij4g2dm4.js",
+    "name": "esm",
+    "src": "node_modules/@capacitor/splash-screen/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@capacitor/splash-screen/dist/esm/web.js"
+    ]
+  },
+  "node_modules/@capacitor/splash-screen/dist/esm/web.js": {
+    "file": "assets/web-CsZsoxNQ.js",
+    "name": "web",
+    "src": "node_modules/@capacitor/splash-screen/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@capacitor/core/dist/index.js"
+    ]
+  },
+  "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-400-normal.woff2": {
+    "file": "assets/baloo-da-2-bengali-400-normal-CCtL017I.woff2",
+    "src": "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-400-normal.woff2"
+  },
+  "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-600-normal.woff2": {
+    "file": "assets/baloo-da-2-bengali-600-normal-u5x2UvSJ.woff2",
+    "src": "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-600-normal.woff2"
+  },
+  "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2": {
+    "file": "assets/baloo-da-2-bengali-700-normal-BIKn7vJg.woff2",
+    "src": "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2"
+  },
+  "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-400-normal.woff2": {
+    "file": "assets/baloo-da-2-latin-400-normal-CCag-lPu.woff2",
+    "src": "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-600-normal.woff2": {
+    "file": "assets/baloo-da-2-latin-600-normal-hlR6xMSU.woff2",
+    "src": "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-700-normal.woff2": {
+    "file": "assets/baloo-da-2-latin-700-normal-BkXQRVjo.woff2",
+    "src": "node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/google-sans/files/google-sans-bengali-400-normal.woff2": {
+    "file": "assets/google-sans-bengali-400-normal-DY3Ap3SB.woff2",
+    "src": "node_modules/@fontsource/google-sans/files/google-sans-bengali-400-normal.woff2"
+  },
+  "node_modules/@fontsource/google-sans/files/google-sans-bengali-500-normal.woff2": {
+    "file": "assets/google-sans-bengali-500-normal-Df2bYm9d.woff2",
+    "src": "node_modules/@fontsource/google-sans/files/google-sans-bengali-500-normal.woff2"
+  },
+  "node_modules/@fontsource/google-sans/files/google-sans-bengali-600-normal.woff2": {
+    "file": "assets/google-sans-bengali-600-normal-BmjG-cW7.woff2",
+    "src": "node_modules/@fontsource/google-sans/files/google-sans-bengali-600-normal.woff2"
+  },
+  "node_modules/@fontsource/google-sans/files/google-sans-latin-400-normal.woff2": {
+    "file": "assets/google-sans-latin-400-normal-DLNmIW6g.woff2",
+    "src": "node_modules/@fontsource/google-sans/files/google-sans-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/google-sans/files/google-sans-latin-500-normal.woff2": {
+    "file": "assets/google-sans-latin-500-normal-NoLEHyxf.woff2",
+    "src": "node_modules/@fontsource/google-sans/files/google-sans-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/google-sans/files/google-sans-latin-600-normal.woff2": {
+    "file": "assets/google-sans-latin-600-normal-k1FsMK_o.woff2",
+    "src": "node_modules/@fontsource/google-sans/files/google-sans-latin-600-normal.woff2"
+  },
+  "src/design/samples/atma-bengali.woff2": {
+    "file": "assets/atma-bengali-BlyJ25t5.woff2",
+    "src": "src/design/samples/atma-bengali.woff2"
+  },
+  "src/design/samples/hind-siliguri-bengali.woff2": {
+    "file": "assets/hind-siliguri-bengali-C8VnqUZI.woff2",
+    "src": "src/design/samples/hind-siliguri-bengali.woff2"
+  },
+  "src/design/samples/tiro-bangla-bengali.woff2": {
+    "file": "assets/tiro-bangla-bengali-Dms3p1h7.woff2",
+    "src": "src/design/samples/tiro-bangla-bengali.woff2"
+  },
+  "src/main.tsx": {
+    "file": "assets/main-CKaINYQa.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/@capacitor/core/dist/index.js",
+      "node_modules/@aparajita/capacitor-secure-storage/dist/esm/index.js",
+      "_esm-Crw4UAv2.js",
+      "node_modules/@capacitor/splash-screen/dist/esm/index.js",
+      "node_modules/@capacitor/browser/dist/esm/index.js",
+      "node_modules/@capacitor/filesystem/dist/esm/index.js",
+      "node_modules/@capacitor/share/dist/esm/index.js",
+      "node_modules/@aparajita/capacitor-biometric-auth/dist/esm/index.js",
+      "node_modules/@capacitor/local-notifications/dist/esm/index.js",
+      "node_modules/@capacitor-community/speech-recognition/dist/esm/index.js"
+    ],
+    "css": [
+      "assets/main-CqYmlr55.css"
+    ],
+    "assets": [
+      "assets/google-sans-bengali-400-normal-DY3Ap3SB.woff2",
+      "assets/google-sans-latin-400-normal-DLNmIW6g.woff2",
+      "assets/google-sans-bengali-500-normal-Df2bYm9d.woff2",
+      "assets/google-sans-latin-500-normal-NoLEHyxf.woff2",
+      "assets/google-sans-bengali-600-normal-BmjG-cW7.woff2",
+      "assets/google-sans-latin-600-normal-k1FsMK_o.woff2",
+      "assets/baloo-da-2-bengali-400-normal-CCtL017I.woff2",
+      "assets/baloo-da-2-latin-400-normal-CCag-lPu.woff2",
+      "assets/baloo-da-2-bengali-600-normal-u5x2UvSJ.woff2",
+      "assets/baloo-da-2-latin-600-normal-hlR6xMSU.woff2",
+      "assets/baloo-da-2-bengali-700-normal-BIKn7vJg.woff2",
+      "assets/baloo-da-2-latin-700-normal-BkXQRVjo.woff2",
+      "assets/atma-bengali-BlyJ25t5.woff2",
+      "assets/tiro-bangla-bengali-Dms3p1h7.woff2",
+      "assets/hind-siliguri-bengali-C8VnqUZI.woff2"
+    ]
+  }
+}

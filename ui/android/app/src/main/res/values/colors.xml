@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#00585E</color>
+    <color name="brand_deep">#003F44</color>
+    <color name="accent">#F5B700</color>
+</resources>

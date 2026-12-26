@@ -1,0 +1,19 @@
+/*
+ * Every measure of the look, in one place. The phone app and the cloud read the same file; the colours main, deep and accent, the letters and the
+ * size can be changed at run time (lib/look.ts), nothing else.
+ */
+:root {
+  --main: #00585e; --deep: #003f44; --accent: #f5b700;
+  --ground: #f3f6f5; --paper: #ffffff; --ink: #14262b; --soft: #56686c; --line: #d5dedc; --faint: #e8eeec;
+  --wash: color-mix(in srgb, var(--main) 9%, white);
+  /* threads: only for marks, spools and the catalogue */
+  --gents: #2f5da8; --ladies: #7a2e68; --kids: #d9701a; --uniform: #6e9b2d;
+  --bad: #d12c2c; --bad-wash: #fdeeee; --good: #2c7a3f; --good-wash: #eaf5ec; --warn: #8a5a00; --warn-wash: #fff6da;
+  --text: 'Google Sans'; --head: 'Baloo Da 2';
+  --scale: 1;
+  --f-s: calc(14px * var(--scale)); --f-m: calc(16px * var(--scale)); --f-l: calc(18px * var(--scale)); --f-xl: calc(22px * var(--scale)); --f-xxl: calc(30px * var(--scale));
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 36px;
+  --r: 6px; --tap: 48px;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+}
+.simple { --tap: 60px; --f-s: calc(16px * var(--scale)); --f-m: calc(18px * var(--scale)); --f-l: calc(21px * var(--scale)); --f-xl: calc(25px * var(--scale)); }

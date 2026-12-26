@@ -1,0 +1,20 @@
+@font-face { font-family: "s-google-sans"; src: url("./samples/google-sans-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-google-sans"; src: url("./samples/google-sans-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-baloo-da-2"; src: url("./samples/baloo-da-2-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-baloo-da-2"; src: url("./samples/baloo-da-2-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-mina"; src: url("./samples/mina-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-mina"; src: url("./samples/mina-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-noto-serif-bengali"; src: url("./samples/noto-serif-bengali-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-noto-serif-bengali"; src: url("./samples/noto-serif-bengali-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-atma"; src: url("./samples/atma-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-atma"; src: url("./samples/atma-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-tiro-bangla"; src: url("./samples/tiro-bangla-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-tiro-bangla"; src: url("./samples/tiro-bangla-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-galada"; src: url("./samples/galada-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-galada"; src: url("./samples/galada-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-anek-bangla"; src: url("./samples/anek-bangla-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-anek-bangla"; src: url("./samples/anek-bangla-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-hind-siliguri"; src: url("./samples/hind-siliguri-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-hind-siliguri"; src: url("./samples/hind-siliguri-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }
+@font-face { font-family: "s-noto-sans-bengali"; src: url("./samples/noto-sans-bengali-bengali.woff2") format("woff2"); unicode-range: U+0980-09FE, U+0964-0965, U+200C-200D, U+0020; }
+@font-face { font-family: "s-noto-sans-bengali"; src: url("./samples/noto-sans-bengali-latin.woff2") format("woff2"); unicode-range: U+0021-00FF; }

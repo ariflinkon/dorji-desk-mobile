@@ -1,0 +1,12 @@
+{
+  "google-sans": { "name": "Google Sans", "weights": [400, 500, 600] },
+  "baloo-da-2": { "name": "Baloo Da 2", "weights": [400, 600, 700] },
+  "mina": { "name": "Mina", "weights": [400, 700] },
+  "noto-serif-bengali": { "name": "Noto Serif Bengali", "weights": [400, 500, 600, 700] },
+  "atma": { "name": "Atma", "weights": [400, 500, 600, 700] },
+  "tiro-bangla": { "name": "Tiro Bangla", "weights": [400] },
+  "galada": { "name": "Galada", "weights": [400], "head_only": true },
+  "anek-bangla": { "name": "Anek Bangla", "weights": [400, 500, 600, 700] },
+  "hind-siliguri": { "name": "Hind Siliguri", "weights": [400, 500, 600, 700] },
+  "noto-sans-bengali": { "name": "Noto Sans Bengali", "weights": [400, 500, 600, 700] }
+}
