@@ -32,10 +32,10 @@ class HubController extends Controller
         }
         $en = $request->input('locale') === 'en';
 
-        return response()->json(['ready' => false, 'member' => false, 'fields' => [
+        return response()->json(['ready' => false, 'member' => false, 'missing' => $en ? 'Please fill this in.' : 'এই ঘরটি পূরণ করুন।', 'fields' => [
             ['name' => 'type', 'type' => 'choice', 'label' => $en ? 'What kind of shop is it?' : 'কী ধরনের দোকান?', 'options' => array_map(fn (string $type): array => ['value' => $type, 'label' => Setup::TYPES[$type][$en ? 1 : 0]], array_keys(Setup::TYPES))],
             ['name' => 'phone', 'type' => 'text', 'label' => $en ? 'Mobile number of the shop' : 'দোকানের মোবাইল নম্বর', 'hint' => $en ? 'Printed on every memo.' : 'প্রতিটি মেমোতে ছাপা হবে।', 'value' => $request->input('user.phone'), 'max' => 20],
-            ['name' => 'refer', 'type' => 'text', 'label' => $en ? 'Referral code, if you have one' : 'রেফারেল কোড, থাকলে', 'hint' => $en ? 'From a shop that already uses it. You both get a discount.' : 'যে দোকান আগে থেকে চালাচ্ছে তার কোড। দুজনেই ছাড় পাবেন।', 'max' => 12],
+            ['name' => 'refer', 'type' => 'text', 'label' => $en ? 'Referral code, if you have one' : 'রেফারেল কোড, থাকলে', 'hint' => $en ? 'From a shop that already uses it. You both get a discount.' : 'যে দোকান আগে থেকে চালাচ্ছে তার কোড। দুজনেই ছাড় পাবেন।', 'max' => 12, 'optional' => true],
         ]]);
     }
 

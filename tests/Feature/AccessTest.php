@@ -139,8 +139,8 @@ class AccessTest extends TestCase
     public function test_the_website_opens_a_shop_and_sets_the_look_of_the_product(): void
     {
         $this->hub('setup', ['user' => ['id' => 9]], 'wrong')->assertUnauthorized();
-        $this->hub('setup', ['user' => ['id' => 9, 'name' => 'Nasima', 'phone' => null]])->assertOk()->assertJsonPath('ready', false);
-        $this->hub('setup/save', ['user' => ['id' => 9, 'name' => 'Nasima', 'phone' => null], 'locale' => 'bn', 'answers' => ['company' => 'Nasima Ladies', 'type' => 'ladies', 'phone' => '01712345678'], 'access' => ['status' => 'active']])->assertOk();
+        $this->hub('setup', ['user' => ['id' => 9, 'name' => 'Nasima', 'phone' => null]])->assertOk()->assertJsonPath('ready', false)->assertJsonPath('fields.2.optional', true);
+        $this->hub('setup/save', ['user' => ['id' => 9, 'name' => 'Nasima', 'phone' => null], 'locale' => 'bn', 'answers' => ['company' => 'Nasima Ladies', 'type' => 'ladies', 'phone' => '01712345678', 'refer' => ''], 'access' => ['status' => 'active']])->assertOk();
         $shop = Shop::where('hub_user_id', 9)->sole();
         $this->assertSame(16, Tenant::for($shop, fn () => Record::where('kind', 'garment')->count()));
         $now = $this->hub('admin/branding', [])->assertOk();
